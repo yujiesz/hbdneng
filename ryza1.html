@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para kay Nenggg 💙</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-blue: #a1c4fd;
+            --deep-blue: #2a5298;
+            --soft-blue: #66a6ff;
+            --glass: rgba(255, 255, 255, 0.3);
+            --text-dark: #2c3e50;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden; 
+            color: var(--text-dark);
+        }
+
+        /* 🎈 FLOATING HEARTS BACKGROUND */
+        .heart {
+            position: fixed;
+            color: rgba(102, 166, 255, 0.4);
+            font-size: 20px;
+            pointer-events: none;
+            z-index: -1;
+            animation: float 6s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 25px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 90%;
+            max-width: 380px;
+            z-index: 10;
+            overflow-y: auto;
+            max-height: 90vh;
+        }
+
+        .intro {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(180deg, #1e3c72, #2a5298);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            color: white;
+        }
+
+        h1 { font-family: 'Dancing Script', cursive; font-size: 2.8rem; margin-bottom: 15px; }
+
+        button {
+            background: var(--soft-blue);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(102, 166, 255, 0.4);
+            margin: 5px;
+        }
+
+        .login, .surprise, .main { display: none; }
+
+        input { width: 100%; padding: 12px; border-radius: 15px; border: none; text-align: center; margin: 15px 0; background: rgba(255,255,255,0.8); }
+
+        .icons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 20px 0; }
+        .icon-box { background: var(--glass); padding: 15px 5px; border-radius: 18px; cursor: pointer; transition: 0.3s; border: 1px solid rgba(255,255,255,0.3); }
+        .small-text { font-size: 10px; font-weight: 600; margin-top: 5px; text-transform: uppercase; }
+
+        .video-box { border-radius: 20px; overflow: hidden; background: #000; margin-top: 20px; }
+        video { width: 100%; display: block; }
+
+        .neng-photo { width: 100%; max-width: 250px; border-radius: 10px; display: block; margin: 15px auto; border: 6px solid white; box-shadow: 0 10px 20px rgba(0,0,0,0.2); transform: rotate(-2deg); }
+
+        .content { margin-top: 20px; display: none; background: rgba(255,255,255,0.5); padding: 20px; border-radius: 20px; font-size: 0.9rem; line-height: 1.6; text-align: left; }
+
+        .cursor { animation: blink 0.8s infinite; color: var(--soft-blue); font-weight: bold; }
+        @keyframes blink { 50% { opacity: 0; } }
+    </style>
+</head>
+
+<body>
+
+    <div id="hearts-container"></div>
+
+    <div class="intro" id="intro">
+        <h1>Hi nenggg... 💙</h1>
+        <button onclick="startSite()">Open Surprise ➜</button>
+    </div>
+
+    <div class="glass-card login" id="loginBox">
+        <h2 style="color: var(--deep-blue);">🔐 Opssss naka lock😏</h2>
+        <input type="password" id="pass" placeholder="Ano password natin?">
+        <button onclick="checkPass()">Verify ➜</button>
+    </div>
+
+    <div class="glass-card surprise" id="surpriseBox">
+        <h1 style="color: var(--deep-blue);">🎁 Success!</h1>
+        <p>I hope this makes you smile today. HWAHAHAH! ✨</p>
+        <button onclick="openMain()">Let's Go! ➜</button>
+    </div>
+
+    <div class="glass-card main" id="mainBox">
+        <h1 style="color: var(--deep-blue); font-size: 1.8rem;">For You, Nenggg 💙</h1>
+        <div class="icons">
+            <div class="icon-box" onclick="showContent('photo')">📸<div class="small-text">Memories</div></div>
+            <div class="icon-box" onclick="showContent('flowers')">🌸<div class="small-text">Flowers</div></div>
+            <div class="icon-box" onclick="showContent('message')">💌<div class="small-text">Message</div></div>
+        </div>
+        <div class="video-box"><video controls><source src="bday.mp4" type="video/mp4"></video></div>
+        <div class="content" id="contentBox"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+
+    <script>
+        const PASSWORD = "NENG";
+        let currentType = null;
+        let isTyping = false;
+
+        // Background Hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '💙';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 3 + 's';
+            document.getElementById('hearts-container').appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 6000);
+        }
+        setInterval(createHeart, 500);
+
+        function startSite() { 
+            document.getElementById('intro').style.display = "none"; 
+            document.getElementById('loginBox').style.display = "block"; 
+        }
+
+        function checkPass() {
+            if (document.getElementById('pass').value.toUpperCase() === PASSWORD) {
+                document.getElementById('loginBox').style.display = "none";
+                document.getElementById('surpriseBox').style.display = "block";
+            } else { alert("Aba limottt! 🤔"); }
+        }
+
+        function openMain() {
+            document.getElementById('surpriseBox').style.display = "none";
+            document.getElementById('mainBox').style.display = "block";
+            confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });
+        }
+
+        // TOGGLE CONTENT LOGIC
+        function showContent(type) {
+            let box = document.getElementById('contentBox');
+            
+            // Kung active na yung type na pini-pindot, i-hide natin (Toggle off)
+            if (currentType === type && box.style.display === "block") {
+                box.style.display = "none";
+                currentType = null;
+                isTyping = false; // Stop current typing action
+                return;
+            }
+
+            // Kung hindi, ipakita ang content
+            currentType = type;
+            box.style.display = "block";
+            
+            if(type === 'photo') {
+                box.innerHTML = `<h3>📸 Our Memories</h3><p>Wala pa tayong pictures together, pero soon mag-iipon tayo ng marami. hehe 💙</p>`;
+            }
+            else if(type === 'flowers') {
+                box.innerHTML = `<h3>🌸 Flowers for you</h3><img src="neng.jpeg" class="neng-photo" onerror="this.src='https://via.placeholder.com/150';"><p style="text-align:center;">Nakita kolang siya sa tiktok mo kaya napa search ako kung anong flower siya HAHA 💙</p>`;
+            }
+            else if(type === 'message') {
+                box.innerHTML = `<h3 style="color:var(--deep-blue)">My Letter 💙</h3><p id="typedText"></p><div id="wishArea"></div>`;
+                typeLetter();
+            }
+            
+            box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function typeLetter() {
+            if (isTyping) return; // Wag hayaang mag-duplicate ang typing
+            isTyping = true;
+            
+            const text = `Hi nengggg,\n\nNenggggg, Happy Birthday po! Sa mundong sobrang gulo at nakakapagod, ikaw lang 'yung kaisa-isang lugar kung saan ako nakakahanap ng katahimikan awww HAHAHA. Thank you for being my peace and my inspiration. Wala man tayong  photo pa together sa ngayon, kaya wala pa me malagay dun sa memories HAHA. And sorry kung wala pa me gift na mabibigay sayo ha masyado pa maraming gastusin sa school eh bawi ako sa pag wala nako pasok, love na love po kita so muchhh. Cheers to more birthdays with me! I love youuuuuuu! 💙`;
+            let i = 0;
+            const target = document.getElementById("typedText");
+            
+            function typing() {
+                // If kinlose yung box habang nag-tytype, stop execution
+                if (currentType !== 'message') {
+                    isTyping = false;
+                    return;
+                }
+
+                if (i < text.length) {
+                    target.innerHTML += text.charAt(i) === "\n" ? "<br>" : text.charAt(i);
+                    i++; 
+                    setTimeout(typing, 45);
+                } else {
+                    document.getElementById("wishArea").innerHTML = `<br><button onclick="makeWish()">✨ Make a Wish</button>`;
+                    isTyping = false;
+                }
+            }
+            typing();
+        }
+
+        function makeWish() {
+            confetti({ particleCount: 200, spread: 100, origin: { y: 0.6 }, colors: ['#FFD700', '#FFFFFF', '#66a6ff'] });
+            alert("Sana matupad lahat ng wishes mo today. I'm always here for you! 💙");
+        }
+    </script>
+</body>
+</html>
